@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard — File App{% endblock %}
+
+{% block hero_card %}
+<div class="card card--narrow">
+  <h2 style="text-align:center;margin:0 0 12px 0">Welcome</h2>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="btn" href="{{ url_for('uploadfile') }}">Upload File</a>
+    <a class="btn ghost" href="{{ url_for('viewallfiles') }}">My files</a>
+    
+  </div>
+
+  <hr style="margin:14px 0;border:none;border-top:1px solid #f1f3f5">
+
+  <div class="muted">Recent files</div>
+  {% if files_data and files_data|length > 0 %}
+    <ul style="margin:8px 0 0 16px">
+      {% for f in files_data %}
+        <li style="margin-bottom:6px"><strong>{{ f[1] }}</strong> <span class="muted" style="font-size:13px">({{ f[2] }})</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div style="margin-top:8px;color:var(--muted)">No recent files.</div>
+  {% endif %}
+</div>
+{% endblock %}

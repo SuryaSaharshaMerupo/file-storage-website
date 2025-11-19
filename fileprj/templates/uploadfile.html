@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Upload file — File App{% endblock %}
+
+{% block hero_card %}
+<div class="card card--narrow">
+  <h2 style="text-align:center;margin:0 0 12px 0">Upload a file</h2>
+  <form method="post" action="{{ url_for('uploadfile') }}" enctype="multipart/form-data">
+    <label for="file">Choose file</label>
+    <input id="file" name="file" type="file" required>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:center">
+      <button class="btn" type="submit">Upload</button>
+      <a class="btn ghost" href="{{ url_for('viewallfiles') }}">My files</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

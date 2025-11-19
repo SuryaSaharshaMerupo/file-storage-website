@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}Welcome — File App{% endblock %}
+
+{% block hero_card %}
+<div class="card card--narrow" role="region" aria-labelledby="welcome-title">
+  <h2 id="welcome-title" style="margin:0 0 8px 0;text-align:center">Welcome</h2>
+  <p class="muted" style="text-align:center">Create an account or login to manage your files.</p>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+    <a class="btn" href="{{ url_for('register') }}">Get started</a>
+    <a class="btn ghost" href="{{ url_for('login') }}">Sign in</a>
+  </div>
+</div>
+{% endblock %}

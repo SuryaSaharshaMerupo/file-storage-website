@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}My files — File App{% endblock %}
+
+{% block hero_card %}
+<div class="card card--narrow">
+  <h2 style="text-align:center;margin:0 0 12px 0">My files</h2>
+
+  {% if files_data and files_data|length > 0 %}
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+      {% for f in files_data %}
+        <div style="padding:10px;border-radius:8px;border:1px solid #f1f3f5;background:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <div>
+              <div style="font-weight:700">{{ f[1] }}</div>
+              <div class="muted" style="font-size:13px">{{ f[2] }}</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <a class="btn ghost" href="{{ url_for('viewfiledata', fid=f[0]) }}" target="_blank">View</a>
+              <a class="btn" href="{{ url_for('downloadfiledata', fid=f[0]) }}">Download</a>
+              <a class="btn ghost" href="{{ url_for('delete_file', fid=f[0]) }}" onclick="return confirm('Delete this file?')">Delete</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="margin-top:12px;color:var(--muted)">No files yet. <a href="{{ url_for('uploadfile') }}">Upload your first file</a>.</div>
+  {% endif %}
+</div>
+{% endblock %}
